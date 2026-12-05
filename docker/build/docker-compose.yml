@@ -1,0 +1,14 @@
+name: temperatura-build
+services:
+  build:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: temperatura-build
+    working_dir: /app
+    user: "${HOST_UID:-0}:${HOST_GID:-0}"
+    environment:
+      - HOME=/tmp
+    volumes:
+      - ../..:/app
+    command: >
+      mvn -B -ntp -Dmaven.repo.local=/app/.m2/repository
+      clean test-compile
